@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghost Roads Map</title>
+<meta name="description" content="Japan's planned roads that were decided decades ago and never built, and the homes standing on their lines, mapped from open government data (PLATEAU). Urban Data Challenge 2026, entry 306.">
+<link rel="alternate" hreflang="ja" href="../">
+<link rel="alternate" hreflang="en" href="./">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+JP:wght@500;600&family=Noto+Serif+JP:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<div class="banner"><div class="container"><span>Urban Data Challenge 2026, entry 306</span><a href="../" hreflang="ja" lang="ja">日本語</a></div></div>
+<header class="bar" id="bar"><div class="container">
+  <a class="wordmark" href="./">Ghost Roads Map</a>
+  <nav aria-label="Site">
+    <a href="#rules" class="hide-sm">Building limits</a>
+    <a href="../national.html?lang=en" class="hide-sm">National table</a>
+    <a href="#data" class="hide-sm">Data</a>
+    <a class="btn btn--sm" href="../map.html?city=13106&amp;lang=en">Open the map</a>
+  </nav>
+</div></header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-title"><div class="container">
+    <div class="hero-text">
+      <h1 id="hero-title">Planned in 1946. Capped at three floors.</h1>
+      <p class="lead">We map Japan’s unbuilt planned roads and the homes on their lines.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="../map.html?city=13106&amp;lang=en">Open the map</a>
+        <a class="btn" href="#check">Check an address</a>
+      </div>
+    </div>
+    <figure class="shot hero-shot">
+      <div data-slot="hero" data-kind="product" data-alt="An oblique map of Yanaka 1-chome: the 1946 Ring Road No. 3 corridor and the buildings standing inside it, in 3D">
+        <img src="../img/yanaka-3d.webp" width="1600" height="1358" alt="Oblique map view of Yanaka 1-chome, with the purple planned corridor and red buildings standing inside it" fetchpriority="high">
+      </div>
+      <figcaption>Yanaka 1-chome, Tokyo: the 30-metre Ring Road No. 3, decided in 1946 (purple), and the buildings inside it (red).</figcaption>
+    </figure>
+  </div></section>
+
+  <section class="q" aria-labelledby="q1"><div class="container">
+    <div class="head">
+      <h2 id="q1">What is a ghost road?</h2>
+      <p class="lead">A road fixed in a city plan decades ago and never built. In Yanaka, Tokyo, a 30-metre ring road decided in 1946 still crosses temples, a cemetery and homes on paper.</p>
+    </div>
+    <div class="pair">
+      <figure class="shot">
+        <div data-slot="yanaka-map" data-kind="product" data-alt="Map of Yanaka 1-chome with the Ring Road No. 3 corridor and the buildings inside it">
+          <img src="../img/yanaka-map.webp" width="1600" height="1358" alt="Japanese base map of Yanaka 1-chome with the planned Ring Road No. 3 corridor in purple and the buildings inside it in red" loading="lazy">
+        </div>
+        <figcaption>Purple: the planned corridor. Red: buildings inside it. 卍 marks a temple.</figcaption>
+      </figure>
+      <figure class="shot">
+        <div data-slot="yanaka-photo" data-kind="product" data-alt="The same area on the aerial photo">
+          <img src="../img/yanaka-photo.webp" width="1600" height="1358" alt="Aerial photo of the same area: inside the planned corridor stand temples, graves and houses, and there is no road" loading="lazy">
+        </div>
+        <figcaption>The same place from the air.</figcaption>
+      </figure>
+    </div>
+  </div></section>
+
+  <section class="q" id="rules" aria-labelledby="q2"><div class="container">
+    <div class="head">
+      <h2 id="q2">What does the line do to a house?</h2>
+      <p class="lead">Building inside needs a permit (Article 53), and only movable buildings qualify.</p>
+    </div>
+    <div class="sheet scroll-x">
+      <table>
+        <caption>What may be built inside a corridor</caption>
+        <thead><tr><th scope="col"></th><th scope="col">Default (Art. 54)</th><th scope="col">Tokyo</th><th scope="col">Hamamatsu</th><th scope="col">Sagamihara</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Max storeys</th><td><span class="num">2</span></td><td class="mark"><span class="num">3</span>, under <span class="num">10</span> m</td><td class="mark"><span class="num">3</span></td><td class="mark"><span class="num">3</span></td></tr>
+          <tr><th scope="row">Basement</th><td>None</td><td>None</td><td>Garage only</td><td>Garage only</td></tr>
+          <tr><th scope="row">Structure</th><td colspan="4">Wood, steel or concrete block, everywhere</td></tr>
+                  </tbody>
+      </table>
+      <p class="sheet-note">Sources: City Planning Act; each government’s permit guidance.</p>
+    </div>
+  </div></section>
+
+  <section class="q" aria-labelledby="q3"><div class="container">
+    <div class="head">
+      <h2 id="q3">How old are the plans?</h2>
+      <p class="lead">Of 6,974 dated road sections in 96 cities, 43% were decided 50 or more years ago. The national planning dataset could not be used: only 0.2% of its roads carry a date.</p>
+    </div>
+    <figure class="shot" style="margin:0">
+      <div class="chart-wrap"><svg class="chart" viewBox="0 0 1200 420" role="img" aria-labelledby="chart-title chart-desc">
+<title id="chart-title">Planned road sections by decade of decision</title>
+<desc id="chart-desc">The 1970s are the busiest decade with 1,541 sections; 371 sections date from the 1940s or earlier.</desc>
+<line class="grid" x1="64" x2="1184" y1="376.0" y2="376.0"/>
+<text class="tick" x="54" y="381.0" text-anchor="end">0</text>
+<line class="grid" x1="64" x2="1184" y1="291.0" y2="291.0"/>
+<text class="tick" x="54" y="296.0" text-anchor="end">500</text>
+<line class="grid" x1="64" x2="1184" y1="206.0" y2="206.0"/>
+<text class="tick" x="54" y="211.0" text-anchor="end">1,000</text>
+<line class="grid" x1="64" x2="1184" y1="121.0" y2="121.0"/>
+<text class="tick" x="54" y="126.0" text-anchor="end">1,500</text>
+<line class="grid" x1="64" x2="1184" y1="36.0" y2="36.0"/>
+<text class="tick" x="54" y="41.0" text-anchor="end">2,000</text>
+<g><title>1920s: 1 sections</title><path class="bar" d="M102.9,376 V376.0 Q102.9,375.8 103.1,375.8 H126.7 Q126.9,375.8 126.9,376.0 V376 Z"/><rect class="hit" x="64.0" y="36" width="101.8" height="340"/></g>
+<text class="tick" x="114.9" y="406" text-anchor="middle">1920s</text>
+<g><title>1930s: 135 sections</title><path class="bar" d="M204.7,376 V357.1 Q204.7,353.1 208.7,353.1 H224.7 Q228.7,353.1 228.7,357.1 V376 Z"/><rect class="hit" x="165.8" y="36" width="101.8" height="340"/></g>
+<text class="tick" x="216.7" y="406" text-anchor="middle">1930s</text>
+<g><title>1940s: 235 sections</title><path class="bar" d="M306.5,376 V340.1 Q306.5,336.1 310.5,336.1 H326.5 Q330.5,336.1 330.5,340.1 V376 Z"/><rect class="hit" x="267.6" y="36" width="101.8" height="340"/></g>
+<text class="tick" x="318.5" y="406" text-anchor="middle">1940s</text>
+<g><title>1950s: 509 sections</title><path class="bar" d="M408.4,376 V293.5 Q408.4,289.5 412.4,289.5 H428.4 Q432.4,289.5 432.4,293.5 V376 Z"/><rect class="hit" x="369.5" y="36" width="101.8" height="340"/></g>
+<text class="tick" x="420.4" y="406" text-anchor="middle">1950s</text>
+<g><title>1960s: 601 sections</title><path class="bar" d="M510.2,376 V277.8 Q510.2,273.8 514.2,273.8 H530.2 Q534.2,273.8 534.2,277.8 V376 Z"/><rect class="hit" x="471.3" y="36" width="101.8" height="340"/></g>
+<text class="tick" x="522.2" y="406" text-anchor="middle">1960s</text>
+<g><title>1970s: 1,541 sections</title><path class="bar" d="M612.0,376 V118.0 Q612.0,114.0 616.0,114.0 H632.0 Q636.0,114.0 636.0,118.0 V376 Z"/><rect class="hit" x="573.1" y="36" width="101.8" height="340"/></g>
+<text class="tick" x="624.0" y="406" text-anchor="middle">1970s</text>
+<text class="peak" x="624.0" y="104.0" text-anchor="middle">1,541</text>
+<g><title>1980s: 895 sections</title><path class="bar" d="M713.8,376 V227.8 Q713.8,223.8 717.8,223.8 H733.8 Q737.8,223.8 737.8,227.8 V376 Z"/><rect class="hit" x="674.9" y="36" width="101.8" height="340"/></g>
+<text class="tick" x="725.8" y="406" text-anchor="middle">1980s</text>
+<g><title>1990s: 1,457 sections</title><path class="bar" d="M815.6,376 V132.3 Q815.6,128.3 819.6,128.3 H835.6 Q839.6,128.3 839.6,132.3 V376 Z"/><rect class="hit" x="776.7" y="36" width="101.8" height="340"/></g>
+<text class="tick" x="827.6" y="406" text-anchor="middle">1990s</text>
+<g><title>2000s: 725 sections</title><path class="bar" d="M917.5,376 V256.8 Q917.5,252.8 921.5,252.8 H937.5 Q941.5,252.8 941.5,256.8 V376 Z"/><rect class="hit" x="878.5" y="36" width="101.8" height="340"/></g>
+<text class="tick" x="929.5" y="406" text-anchor="middle">2000s</text>
+<g><title>2010s: 429 sections</title><path class="bar" d="M1019.3,376 V307.1 Q1019.3,303.1 1023.3,303.1 H1039.3 Q1043.3,303.1 1043.3,307.1 V376 Z"/><rect class="hit" x="980.4" y="36" width="101.8" height="340"/></g>
+<text class="tick" x="1031.3" y="406" text-anchor="middle">2010s</text>
+<g><title>2020s: 88 sections</title><path class="bar" d="M1121.1,376 V365.0 Q1121.1,361.0 1125.1,361.0 H1141.1 Q1145.1,361.0 1145.1,365.0 V376 Z"/><rect class="hit" x="1082.2" y="36" width="101.8" height="340"/></g>
+<text class="tick" x="1133.1" y="406" text-anchor="middle">2020s</text>
+</svg></div>
+      <figcaption>Sections by decade of decision; those known only by a later amendment count in that year. <a href="../national.html?lang=en">See every city</a></figcaption>
+    </figure>
+  </div></section>
+
+  <section class="q" aria-labelledby="q4"><div class="container">
+    <div class="head">
+      <h2 id="q4">Where do the 4,731 buildings stand?</h2>
+      <p class="lead">Two cities that publish route-by-route status, and Taito as the Tokyo case. In all three, 4,731 buildings stand inside lines that are not yet road.</p>
+    </div>
+    <div class="switch" data-switch>
+      <div role="tablist" aria-label="City" hidden>
+        <button role="tab" id="t-taito" aria-controls="p-taito" aria-selected="true">Taito City</button>
+        <button role="tab" id="t-hama" aria-controls="p-hama" aria-selected="false" tabindex="-1">Hamamatsu</button>
+        <button role="tab" id="t-saga" aria-controls="p-saga" aria-selected="false" tabindex="-1">Sagamihara</button>
+      </div>
+      <section class="panel" role="tabpanel" id="p-taito" aria-labelledby="t-taito">
+        <figure class="shot"><div data-slot="taito" data-kind="product" data-alt="Yanaka to Nezu from the air, with Ring Road No. 3"><img src="../img/taito-wide.webp" width="1600" height="1358" alt="Aerial photo from Yanaka to Nezu with the unbuilt 1.1 km of Ring Road No. 3 and the buildings inside it" loading="lazy"></div></figure>
+        <div class="facts">
+          <h3>Taito City, Tokyo</h3>
+          <dl>
+            <dt>Buildings inside the lines</dt><dd><span class="num">239</span>, of which <span class="num">127</span> on Ring Road No. 3</dd>
+            <dt>Oldest plan</dt><dd>1946, by the War Damage Reconstruction Board</dd>
+            <dt>Not yet road (estimate)</dt><dd>About <span class="num">1.1</span> km</dd>
+          </dl>
+          <p><a href="../map.html?city=13106&amp;lang=en">Open the Taito map</a></p>
+        </div>
+      </section>
+      <section class="panel" role="tabpanel" id="p-hama" aria-labelledby="t-hama">
+        <figure class="shot"><div data-slot="hama" data-kind="product" data-alt="Route 3・3・8 in Hamamatsu"><img src="../img/hama-photo.webp" width="1600" height="1358" alt="The planned corridor of route 3・3・8 crossing a residential area of Hamamatsu, with the buildings inside it" loading="lazy"></div></figure>
+        <div class="facts">
+          <h3>Hamamatsu, Shizuoka</h3>
+          <dl>
+            <dt>Buildings inside the lines</dt><dd><span class="num">3,323</span></dd>
+            <dt>Routes decided in 1946</dt><dd><span class="num">22</span>, by the War Damage Reconstruction Board</dd>
+            <dt>Route 3・3・8 (北島住吉線)</dt><dd>About <span class="num">16</span>% built (estimate); abolition of 5,560 m on hold since 2012</dd>
+          </dl>
+          <p><a href="../map.html?city=22130&amp;lang=en">Open the Hamamatsu map</a></p>
+        </div>
+      </section>
+      <section class="panel" role="tabpanel" id="p-saga" aria-labelledby="t-saga">
+        <figure class="shot"><div data-slot="saga" data-kind="product" data-alt="Route 3・4・8 in Sagamihara"><img src="../img/saga-photo.webp" width="1600" height="1358" alt="The planned corridor of route 3・4・8 cutting diagonally through homes and woodland in Sagamihara, with the buildings inside it" loading="lazy"></div></figure>
+        <div class="facts">
+          <h3>Sagamihara, Kanagawa</h3>
+          <dl>
+            <dt>Buildings inside the lines</dt><dd><span class="num">1,169</span></dd>
+            <dt>Routes decided on one day</dt><dd><span class="num">27</span>, on 24 September 1956</dd>
+            <dt>Route 3・4・8 (橋本上溝線)</dt><dd>About <span class="num">47</span>% built (estimate); the only long-unbuilt route the city chose to change in 2022</dd>
+          </dl>
+          <p><a href="../map.html?city=14150&amp;lang=en">Open the Sagamihara map</a></p>
+        </div>
+      </section>
+    </div>
+  </div></section>
+
+  <section class="q q--well" aria-labelledby="q5"><div class="container">
+    <div class="head">
+      <h2 id="q5">Does the estimate match the cities’ records?</h2>
+      <p class="lead">No open data says whether a planned road was built, so we measure it and check with the cities.</p>
+    </div>
+    <ol class="rows">
+      <li><div class="figure">116/117</div><div class="what"><h3>Routes where the decision year agrees</h3><p>Against Hamamatsu’s 2012 sheets and Sagamihara’s 2021 table.</p></div></li>
+      <li><div class="figure">39/41</div><div class="what"><h3>Build status agrees (Sagamihara)</h3><p>Hamamatsu: 29 of 35, as roads built since 2012 read higher.</p></div></li>
+      <li><div class="figure">4</div><div class="what"><h3>Disagreements checked on aerial photos (Hamamatsu)</h3><p>Two were built after 2012; two are our errors.</p></div></li>
+      <li><div class="figure">10 m</div><div class="what"><h3>Between cross-sections</h3><p>Not a legal answer: the city confirms each plot.</p></div></li>
+    </ol>
+  </div></section>
+
+  <section class="q band-ink" id="data" aria-labelledby="q6"><div class="container">
+    <div class="head">
+      <h2 id="q6">Can anyone use the 3,677-route table?</h2>
+      <p class="lead">Yes, under CC BY 4.0. Credit the original sources too: MLIT Project PLATEAU, GSI and the cities’ documents.</p>
+    </div>
+    <div class="sheet file">
+<pre><b>pref,city,name,decision_year_max,age_years_min,age_basis,width_m,length_m</b>
+東京都,台東区,環3,1946,80,戦災復興告示,30,26700
+静岡県,浜松市,3・3・8,1946,80,当初決定年度,22,5980
+静岡県,浜松市,3・4・23,1946,80,当初決定年度,18,8990
+神奈川県,相模原市,橋本上溝線,1963,63,当初決定日,,
+鳥取県,米子市,米子駅車尾線,1933,93,当初決定日,,</pre>
+    </div>
+    <div class="downloads">
+      <a class="btn btn--sm" href="../download/age_by_route.csv" download>Routes (CSV)</a>
+      <a class="btn btn--sm" href="../download/age_by_city.csv" download>Cities (CSV)</a>
+      <a class="btn btn--sm" href="../download/validation_14150.csv" download>Sagamihara check (CSV)</a>
+      <a class="btn btn--sm" href="../download/validation_22130.csv" download>Hamamatsu check (CSV)</a>
+      <a class="btn btn--sm" href="../download/qa_flags.csv" download>Data-quality flags (CSV)</a>
+    </div>
+  </div></section>
+
+  <section class="q q--quiet close" id="check" aria-labelledby="q7"><div class="container">
+    <div class="copy">
+      <h2 id="q7">Is my address on a line?</h2>
+      <p class="lead">Type a Japanese address or click the map: it shows whether the spot is inside a corridor, and what the city allows.</p>
+      <div class="cities">
+        <a class="btn btn--primary" href="../map.html?city=13106&amp;lang=en">Check in Taito City</a>
+        <a class="btn" href="../map.html?city=22130&amp;lang=en">Check in Hamamatsu</a>
+        <a class="btn" href="../map.html?city=14150&amp;lang=en">Check in Sagamihara</a>
+      </div>
+    </div>
+    <figure class="shot app">
+      <div data-slot="check" data-kind="product" data-alt="The map app checking a spot in Yanaka 1-chome">
+        <img src="../img/app-en.webp" width="1600" height="1000" alt="The map app: a spot in Yanaka 1-chome is inside the Ring Road No. 3 corridor, with Tokyo’s permit rules in the side panel" loading="lazy">
+      </div>
+    </figure>
+  </div></section>
+</main>
+
+<footer class="foot"><div class="container">
+  <p class="statement">Plans that bind people should be easy to see.</p>
+  <div class="links">
+    <div><h3>Maps</h3><ul><li><a href="../map.html?city=13106&amp;lang=en">Taito City, Tokyo</a></li><li><a href="../map.html?city=22130&amp;lang=en">Hamamatsu, Shizuoka</a></li><li><a href="../map.html?city=14150&amp;lang=en">Sagamihara, Kanagawa</a></li></ul></div>
+    <div><h3>Table and data</h3><ul><li><a href="../national.html?lang=en">National table, 96 cities</a></li><li><a href="#data">Downloads</a></li><li><a href="https://github.com/praveensaharan/yurei-doro-map">Source and licence (GitHub)</a></li></ul></div>
+    <div><h3>Sources</h3><ul><li><a href="https://www.mlit.go.jp/plateau/">MLIT Project PLATEAU</a></li><li><a href="https://maps.gsi.go.jp/development/ichiran.html">GSI map tiles</a></li><li><a href="https://www.mlit.go.jp/toshi/tosiko/toshi_tosiko_tk_000087.html">MLIT urban-planning GIS data</a></li></ul></div>
+    <div><h3>Entry</h3><ul><li><a href="https://urbandata-challenge.jp/">Urban Data Challenge 2026</a></li><li>Entry number 306</li><li><a href="../" hreflang="ja" lang="ja">日本語</a></li></ul></div>
+  </div>
+  <p class="legal">Code: MIT licence. Data: CC BY 4.0. Build status and building counts are estimates, not legal advice. Maps and photos: GSI tiles; planned roads and buildings: MLIT Project PLATEAU.</p>
+</div></footer>
+
+<script>
+  // the bar steps out of the way while reading down, and comes back on the way up
+  (() => {
+    const bar = document.getElementById("bar"); let last = scrollY;
+    addEventListener("scroll", () => { const y = scrollY; bar.classList.toggle("is-hidden", y > last && y > 240); last = y; }, { passive: true });
+    bar.addEventListener("focusin", () => bar.classList.remove("is-hidden"));
+  })();
+  // the switcher: tabs move with the arrow keys; without script every city stays visible
+  document.querySelectorAll("[data-switch]").forEach(sw => {
+    const list = sw.querySelector('[role="tablist"]'), tabs = [...list.querySelectorAll('[role="tab"]')];
+    const show = t => tabs.forEach(x => { const on = x === t; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute("aria-controls")).hidden = !on; });
+    list.hidden = false; show(tabs[0]);
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => show(t));
+      t.addEventListener("keydown", e => { const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (k) { const n = tabs[(i + k + tabs.length) % tabs.length]; show(n); n.focus(); } });
+    });
+  });
+</script>
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+</body>
+</html>
