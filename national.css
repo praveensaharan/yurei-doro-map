@@ -1,0 +1,62 @@
+/* 幽霊道路マップ: national table styles (moved out of national.html for the CSP) */
+  /* Hallmark · built: the project · redesign: polish · genre: editorial · scope: app · the national table keeps its own system; the audit's Floor findings were fixed in place */
+:root {
+  --bg: #f7f6f3; --panel: #ffffff; --text: #1d1d1f; --muted: #5f5f66; --line: #e3e1dc; --grid: #ecebe7; --field: #8b8a92;
+  --bar: #7b45b0; --track: #ece4f4; --accent: #5b2a86; --focus: #5b2a86; --note-bg: #fff4e5; --note: #8a4b00;
+  --shadow: rgba(0, 0, 0, 0.12);
+  --font-body: "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141416; --panel: #1d1d20; --text: #ececef; --muted: #a8a8b0; --line: #2e2e33; --grid: #29292d; --field: #75757f;
+    --bar: #a070d8; --track: #2f2838; --accent: #c08cf0; --focus: #c08cf0; --note-bg: #3a2a12; --note: #ffc27a; --shadow: rgba(0, 0, 0, 0.5);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141416; --panel: #1d1d20; --text: #ececef; --muted: #a8a8b0; --line: #2e2e33; --grid: #29292d; --field: #75757f;
+  --bar: #a070d8; --track: #2f2838; --accent: #c08cf0; --focus: #c08cf0; --note-bg: #3a2a12; --note: #ffc27a; --shadow: rgba(0, 0, 0, 0.5);
+}
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-body); }
+main { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
+a { color: var(--accent); }
+:is(a, th, button):focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.lang { font-size: 13px; border: 1px solid var(--field); border-radius: 6px; padding: 8px 12px; text-decoration: none; color: var(--text); }
+.lang:hover { border-color: var(--text); }
+.lang:active, th:active { transform: translateY(1px); }
+@media (prefers-reduced-motion: reduce) { .lang:active, th:active { transform: none; } }
+h1 { font-size: 24px; margin: 8px 0 8px; text-wrap: balance; }
+h2 { font-size: 16px; margin: 28px 0 4px; text-wrap: balance; }
+.sub { color: var(--muted); font-size: 16px; line-height: 1.6; margin: 0; max-width: 75ch; }
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 16px 0 8px; }
+.tile { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; }
+.tile .label { font-size: 12px; color: var(--muted); }
+.tile .value { font-size: 28px; font-weight: 600; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; margin-top: 12px; color: var(--text); }
+.note { background: var(--note-bg); color: var(--text); border-radius: 8px; padding: 12px 16px; font-size: 14px; line-height: 1.7; margin-top: 12px; }
+.note b { color: var(--note); }
+.note:empty, .panel:empty { display: none; }
+.chart { position: relative; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart text { fill: var(--muted); font-size: 12px; }
+.chart .val { fill: var(--text); font-size: 12px; font-weight: 600; }
+.tip { position: absolute; pointer-events: none; background: var(--panel); color: var(--text); border: 1px solid var(--line);
+  border-radius: 6px; padding: 4px 8px; font-size: 12px; box-shadow: 0 2px 8px var(--shadow); display: none; white-space: nowrap; }
+.cap { font-size: 12px; color: var(--muted); margin-top: 8px; }
+.tablewrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 640px; }
+th { text-align: left; font-weight: 500; color: var(--muted); border-bottom: 1px solid var(--line); padding: 8px; cursor: pointer; white-space: nowrap; user-select: none; background: var(--panel); }
+th[aria-sort="descending"]::after { content: " ↓"; } th[aria-sort="ascending"]::after { content: " ↑"; }
+td { border-bottom: 1px solid var(--line); padding: 8px; white-space: nowrap; background: var(--panel); }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+/* keep the city names in view while the figures scroll on a phone */
+th:nth-child(2), td:nth-child(2) { position: sticky; left: 0; z-index: 1; }
+.cell { display: flex; align-items: center; gap: 8px; }
+.meter { flex: 0 0 88px; height: 6px; background: var(--track); border-radius: 3px; overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--bar); border-radius: 0 3px 3px 0; }
+.muted { color: var(--muted); font-size: 12px; line-height: 1.6; max-width: 75ch; }
+.error { color: var(--note); }
+@media (max-width: 640px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.mt20 { margin-top: 20px; }

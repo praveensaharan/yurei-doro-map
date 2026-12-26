@@ -182,3 +182,23 @@ a:focus-visible, button:focus-visible, [role="tab"]:focus-visible { outline: 2px
   .btn { transition: background-color var(--dur-short) linear; }
   .btn:active { transform: none; }
 }
+.shot.m0 { margin: 0; }
+
+/* logo in the wordmark */
+.wordmark { display: inline-flex; align-items: center; gap: 10px; }
+.wordmark .logo { display: block; width: 30px; height: 30px; flex: none; }
+
+/* features: live screenshots of the map */
+.feat { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2xl) var(--gap-columns); }
+.feat .shot [data-slot] { aspect-ratio: 16 / 10; }
+.feat .feat-wide { grid-column: 1 / -1; }
+.feat .ba { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xs); }
+.feat .tag { position: absolute; z-index: 2; left: var(--space-sm); top: var(--space-sm); padding: var(--space-2xs) var(--space-xs); background: var(--color-ink); color: var(--color-accent-ink); font: 600 var(--text-sm)/1.2 var(--font-display); }
+.feat .ba [data-slot]:last-child .tag { background: var(--color-accent); }
+.feat figcaption { font-size: var(--text-md); color: var(--color-ink-2); max-width: 68ch; }
+.feat figcaption b { display: block; font: 600 var(--text-title)/1.3 var(--font-display); color: var(--color-ink); margin-bottom: var(--space-2xs); }
+.feat figcaption a { display: inline-block; margin-left: 0.4em; white-space: nowrap; }
+.feat .shot [data-slot].phone { aspect-ratio: 16 / 10; background: var(--color-ink); }
+.feat .shot [data-slot].phone > img { object-fit: contain; }
+.hero-shot figcaption a { white-space: nowrap; margin-left: 0.3em; }
+@media (max-width: 60rem) { .feat { grid-template-columns: minmax(0, 1fr); } .feat .ba { grid-template-columns: minmax(0, 1fr); } }

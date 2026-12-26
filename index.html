@@ -1,29 +1,29 @@
 <!doctype html>
-<html lang="ja">
+<html lang="ja" data-root>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>幽霊道路マップ</title>
-<meta name="description" content="決定から何十年もたっても整備されない都市計画道路と、その計画線の上に建つ家を、国のオープンデータ（PLATEAU）で地図にしました。アーバンデータチャレンジ2026 応募作品 306。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="description" content="決定から何十年もたっても整備されない都市計画道路と、その計画線の上に建つ家を、国のオープンデータ（PLATEAU）で地図にしました。">
 <link rel="alternate" hreflang="ja" href="./">
 <link rel="alternate" hreflang="en" href="en/">
-<script>
-  // old shared links (?city=, ?q=, ?at=, ?route=) pointed at the map, which now lives at map.html
-  if (/[?&](city|q|at|route|base)=/.test(location.search)) location.replace("map.html" + location.search + location.hash);
-</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+JP:wght@500;600&family=Noto+Serif+JP:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
-<div class="banner"><div class="container"><span>アーバンデータチャレンジ2026 応募作品（エントリー番号306）</span><a href="en/" hreflang="en" lang="en">English</a></div></div>
 <header class="bar" id="bar"><div class="container">
-  <a class="wordmark" href="./">幽霊道路マップ</a>
+  <a class="wordmark" href="./"><img class="logo" src="img/logo.svg" alt="" width="28" height="28">幽霊道路マップ</a>
   <nav aria-label="サイト">
+    <a href="#features" class="hide-sm">できること</a>
     <a href="#rules" class="hide-sm">建築の制限</a>
     <a href="national.html" class="hide-sm">全国の一覧</a>
     <a href="#data" class="hide-sm">データ</a>
+    <a href="en/" hreflang="en" lang="en">English</a>
     <a class="btn btn--sm" href="map.html?city=13106">地図を開く</a>
   </nav>
 </div></header>
@@ -39,10 +39,10 @@
       </div>
     </div>
     <figure class="shot hero-shot">
-      <div data-slot="hero" data-kind="product" data-alt="谷中一丁目を斜めから見た地図。1946年に決まった環状第3号線の計画区域と、区域内の建物が立体で並ぶ">
-        <img src="img/yanaka-3d.webp" width="1600" height="1358" alt="谷中一丁目を斜めから見た地図。紫の計画区域の中に、赤い建物が立体で並ぶ" fetchpriority="high">
+      <div data-slot="hero" data-kind="product">
+        <img src="img/real3d-yanaka.webp" width="1020" height="950" alt="PLATEAU のテクスチャ付き3D建物で見た谷中。紫の計画区域が家並みを横切り、区域内の建物は赤で示されている" fetchpriority="high">
       </div>
-      <figcaption>東京都台東区谷中一丁目。1946年に決まった幅30mの環状第3号線の計画区域（紫）と、その中に建つ建物（赤）。</figcaption>
+      <figcaption>「リアル3D」で見た東京都台東区谷中。1946年に決まった幅30mの環状第3号線の計画区域（紫）が、今の家並みを横切ります（赤は区域内の建物）。<a href="map.html?city=13106&amp;view=3d&amp;real=1#17.6/35.72050/139.76800/70/58">この画面を開く →</a></figcaption>
     </figure>
   </div></section>
 
@@ -63,6 +63,38 @@
           <img src="img/yanaka-photo.webp" width="1600" height="1358" alt="同じ範囲の航空写真。計画区域の線の中に寺、墓地、住宅が並び、道路はない" loading="lazy">
         </div>
         <figcaption>同じ場所の航空写真。計画線の中に道路はなく、寺と家が並んでいます。</figcaption>
+      </figure>
+    </div>
+  </div></section>
+
+  <section class="q" id="features" aria-labelledby="qf"><div class="container">
+    <div class="head">
+      <h2 id="qf">地図で<wbr>できること</h2>
+      <p class="lead">どれも実際の地図の画面です。リンクから、ログインなしで同じ画面を開けます。</p>
+    </div>
+    <div class="feat">
+      <figure class="shot feat-wide">
+        <div class="ba">
+          <div data-slot="build-before" data-kind="product"><img src="img/f-build-before.webp" width="1600" height="1000" alt="谷中の3D地図。紫の計画区域の中に赤い建物が並ぶ" loading="lazy"><span class="tag" data-keep>いま</span></div>
+          <div data-slot="build-after" data-kind="product"><img src="img/f-build-after.webp" width="1600" height="1000" alt="同じ場所で、計画区域の中の建物が消え、灰色の道路になった3D地図" loading="lazy"><span class="tag" data-keep>道路ができたら</span></div>
+        </div>
+        <figcaption><b>「道路ができたら」</b>スライダーを動かすと、計画線の中の建物が消えて道路になった姿と、移転の対象になる建物と人の数が出ます。<a href="map.html?city=13106&amp;view=3d&amp;build=100">この画面を開く →</a></figcaption>
+      </figure>
+      <figure class="shot">
+        <div data-slot="building" data-kind="product"><img src="img/f-building.webp" width="1440" height="900" alt="浜松市の地図で建物を選んだ画面。用途、高さ、計画区域に入る割合、住む人の推計が出ている" loading="lazy"></div>
+        <figcaption><b>建物を調べる</b>建物をクリックすると、用途、階数、計画区域に入る割合、第53条の基準に収まるか、住んでいる人の推計が出ます。<a href="map.html?city=22130&amp;at=34.722766,137.711066">この画面を開く →</a></figcaption>
+      </figure>
+      <figure class="shot">
+        <div data-slot="picks" data-kind="product"><img src="img/f-picks.webp" width="1440" height="900" alt="浜松市の地図。住む人が多い未完成の路線の一覧と、選んだ路線の3D表示" loading="lazy"></div>
+        <figcaption><b>住む人が多い路線から</b>決定から30年以上たった未完成の路線を、住む人が多い順に並べ、ワンクリックで3Dの現場へ移動します。表は古い順・住む人・建物・完成の遠さで並べ替えられます。<a href="map.html?city=22130">この画面を開く →</a></figcaption>
+      </figure>
+      <figure class="shot">
+        <div data-slot="national" data-kind="product"><img src="img/f-national.webp" width="1440" height="900" alt="全国96都市の一覧。都市ごとに、決定から50年以上たった区間の割合を棒で示した表" loading="lazy"></div>
+        <figcaption><b>全国96都市の一覧</b>PLATEAU に決定日がある96都市の計画道路を、決定からの年数で比べられます。並べ替えと CSV のダウンロードもできます。<a href="national.html">一覧を開く →</a></figcaption>
+      </figure>
+      <figure class="shot">
+        <div data-slot="phone" data-kind="product" class="phone"><img src="img/f-phone.webp" width="780" height="1688" alt="スマートフォンで開いた地図。上に3D地図、下に路線の情報" loading="lazy"></div>
+        <figcaption><b>スマートフォンでも</b>インストールもログインも要りません。英語でも使えます（<a href="map.html?city=13106&amp;lang=en">English</a>）。</figcaption>
       </figure>
     </div>
   </div></section>
@@ -92,7 +124,7 @@
       <p class="lead">PLATEAU に決定日がある全国96都市、6,974区間を数えると、43%が決定から50年以上たっています。80年以上の路線は182あります。</p>
       <p class="lead">国の都市計画決定GISデータは、決定日が区間の0.2%にしか入っておらず、この集計に使えませんでした。</p>
     </div>
-    <figure class="shot" style="margin:0">
+    <figure class="shot m0">
       <div class="chart-wrap"><svg class="chart" viewBox="0 0 1200 420" role="img" aria-labelledby="chart-title chart-desc">
 <title id="chart-title">決定した年代別の計画道路（区間数）</title>
 <desc id="chart-desc">1970年代が最多で1,541区間。1940年代以前は371区間。</desc>
@@ -136,8 +168,8 @@
 
   <section class="q" aria-labelledby="q4"><div class="container">
     <div class="head">
-      <h2 id="q4">4,731棟は、<wbr>どこに<wbr>建っている？</h2>
-      <p class="lead">市が整備状況を公表している浜松市と相模原市、そして東京の例として台東区です。3都市で、まだ道路になっていない計画線の中に4,731棟の建物が建っています。</p>
+      <h2 id="q4">4,708棟は、<wbr>どこに<wbr>建っている？</h2>
+      <p class="lead">市が整備状況を公表している浜松市と相模原市、そして東京の例として台東区です。3都市で、まだ道路になっていない計画線の中に4,708棟の建物が建ち、約8,500人が住んでいます（推計）。これまでのペースが続くと、2100年までに終わらない路線が浜松市に26、相模原市に9あります。</p>
     </div>
     <div class="switch" data-switch>
       <div role="tablist" aria-label="都市" hidden>
@@ -150,7 +182,8 @@
         <div class="facts">
           <h3>東京都台東区</h3>
           <dl>
-            <dt>計画線の中の建物</dt><dd><span class="num">239</span> 棟（うち環状第3号線に <span class="num">127</span> 棟）</dd>
+            <dt>計画線の中の建物</dt><dd><span class="num">239</span> 棟（うち環状第3号線に <span class="num">128</span> 棟）</dd>
+            <dt>線の上に住む人（推計）</dt><dd>約 <span class="num">390</span> 人</dd>
             <dt>一番古い計画</dt><dd>1946年、戦災復興院の告示</dd>
             <dt>まだ道路でない部分（推定）</dt><dd>約 <span class="num">1.1</span> km。ほかの路線はほぼ完成しています</dd>
           </dl>
@@ -162,9 +195,10 @@
         <div class="facts">
           <h3>静岡県浜松市</h3>
           <dl>
-            <dt>計画線の中の建物</dt><dd><span class="num">3,323</span> 棟</dd>
+            <dt>計画線の中の建物</dt><dd><span class="num">3,300</span> 棟</dd>
+            <dt>線の上に住む人（推計）</dt><dd>約 <span class="num">5,200</span> 人</dd>
             <dt>1946年に決まった路線</dt><dd><span class="num">22</span> 路線（戦災復興院の告示）</dd>
-            <dt>3・3・8 北島住吉線</dt><dd>道路になったのは約 <span class="num">16</span>%（推定）。2012年に 5,560 m が廃止候補になり、手続きは保留のままです</dd>
+            <dt>3・3・8 北島住吉線</dt><dd>道路になったのは約 <span class="num">14</span>%（推定）。2012年に 5,560 m が廃止候補になり、手続きは保留のままです。これまでのペースでは、完成は2500年より後になります</dd>
           </dl>
           <p><a href="map.html?city=22130">浜松市の地図を開く</a></p>
         </div>
@@ -175,8 +209,9 @@
           <h3>神奈川県相模原市</h3>
           <dl>
             <dt>計画線の中の建物</dt><dd><span class="num">1,169</span> 棟</dd>
+            <dt>線の上に住む人（推計）</dt><dd>約 <span class="num">2,900</span> 人</dd>
             <dt>同じ日に決まった路線</dt><dd><span class="num">27</span> 路線（1956年9月24日）</dd>
-            <dt>3・4・8 橋本上溝線</dt><dd>道路になったのは約 <span class="num">47</span>%（推定）。2022年の見直しで、長期未着手の路線のうち唯一「変更」とされた路線です</dd>
+            <dt>3・4・8 橋本上溝線</dt><dd>道路になったのは約 <span class="num">43</span>%（推定）。2022年の見直しで、長期未着手の路線のうち唯一「変更」とされた路線です</dd>
           </dl>
           <p><a href="map.html?city=14150">相模原市の地図を開く</a></p>
         </div>
@@ -191,8 +226,8 @@
     </div>
     <ol class="rows">
       <li><div class="figure">116/117</div><div class="what"><h3>決定年が一致した路線</h3><p>浜松市（2012年の見直し資料）と相模原市（2021年3月末の路線一覧）の当初決定日と比べました。</p></div></li>
-      <li><div class="figure">39/41</div><div class="what"><h3>整備状況の3区分が一致した路線（相模原市）</h3><p>整備済、一部、未整備の区分です。浜松市は 29/35 で、2012年より後に造られた道路があるぶん、推定が高めに出ます。</p></div></li>
-      <li><div class="figure">4</div><div class="what"><h3>航空写真で確かめた食い違い（浜松市）</h3><p>差の大きい4路線のうち2路線は2012年以降に完成しており、推定のほうが今に合っていました。残る2路線は推定の誤りです。</p></div></li>
+      <li><div class="figure">39/40</div><div class="what"><h3>整備状況の3区分が一致した路線（相模原市）</h3><p>整備済、一部、未整備の区分です。浜松市は 32/35 で、2012年より後に造られた道路があるぶん、推定が高めに出ます。</p></div></li>
+      <li><div class="figure">2</div><div class="what"><h3>差が50ポイントを超えた路線（浜松市、航空写真で確認）</h3><p>砂山寺島線は今は道路ができており、2012年の資料より後に整備されたとみられます。推定のほうが今に合っています。八幡中村線は道路があるのに推定が低く、推定の誤りです。</p></div></li>
       <li><div class="figure">10m</div><div class="what"><h3>横断面の間隔</h3><p>推定はこの間隔の横断面から求めています。法的な判断には使えません。敷地が計画区域にかかるかは、各市区の窓口で確かめてください。</p></div></li>
     </ol>
   </div></section>
@@ -222,7 +257,7 @@
   <section class="q q--quiet close" id="check" aria-labelledby="q7"><div class="container">
     <div class="copy">
       <h2 id="q7">自分の住所は、<wbr>線の上？</h2>
-      <p class="lead">住所を入れるか地図をクリックすると、計画区域の中かどうかと、その市の許可基準を表示します。登録やログインはいりません。</p>
+      <p class="lead">住所を入れるか地図をクリックすると、計画区域の中かどうかと、その市の許可基準を表示します。建物ごとに、計画区域に入る割合、第53条の基準に収まる規模か、住む人の推計も出ます。3Dでは PLATEAU のテクスチャ付き建物と、道路ができたときの姿も見られます。登録やログインはいりません。</p>
       <div class="cities">
         <a class="btn btn--primary" href="map.html?city=13106">台東区で調べる</a>
         <a class="btn" href="map.html?city=22130">浜松市で調べる</a>
@@ -243,30 +278,11 @@
     <div><h3>地図</h3><ul><li><a href="map.html?city=13106">東京都台東区</a></li><li><a href="map.html?city=22130">静岡県浜松市</a></li><li><a href="map.html?city=14150">神奈川県相模原市</a></li></ul></div>
     <div><h3>一覧とデータ</h3><ul><li><a href="national.html">全国96都市の一覧</a></li><li><a href="#data">ダウンロード</a></li><li><a href="https://github.com/praveensaharan/yurei-doro-map">ソースと利用条件（GitHub）</a></li></ul></div>
     <div><h3>出典</h3><ul><li><a href="https://www.mlit.go.jp/plateau/">国土交通省 PLATEAU</a></li><li><a href="https://maps.gsi.go.jp/development/ichiran.html">国土地理院 地理院タイル</a></li><li><a href="https://www.mlit.go.jp/toshi/tosiko/toshi_tosiko_tk_000087.html">都市計画決定GISデータ</a></li></ul></div>
-    <div><h3>応募</h3><ul><li><a href="https://urbandata-challenge.jp/">アーバンデータチャレンジ2026</a></li><li>エントリー番号 306</li><li><a href="en/" hreflang="en" lang="en">English</a></li></ul></div>
+    <div><h3>このサイト</h3><ul><li><a href="en/" hreflang="en" lang="en">English</a></li><li><a href="https://urbandata-challenge.jp/">アーバンデータチャレンジ2026 応募作品</a></li></ul></div>
   </div>
   <p class="legal">コードは MIT License、データは Creative Commons Attribution 4.0 で公開しています。道路の整備状況と建物の数は推定値で、法的な判断には使えません。画面の地図と航空写真は国土地理院の地理院タイル、計画道路と建物は国土交通省 PLATEAU のデータです。</p>
 </div></footer>
 
-<script>
-  // the bar steps out of the way while reading down, and comes back on the way up
-  (() => {
-    const bar = document.getElementById("bar"); let last = scrollY;
-    addEventListener("scroll", () => { const y = scrollY; bar.classList.toggle("is-hidden", y > last && y > 240); last = y; }, { passive: true });
-    bar.addEventListener("focusin", () => bar.classList.remove("is-hidden"));
-  })();
-  // the switcher: tabs move with the arrow keys; without script every city stays visible
-  document.querySelectorAll("[data-switch]").forEach(sw => {
-    const list = sw.querySelector('[role="tablist"]'), tabs = [...list.querySelectorAll('[role="tab"]')];
-    const show = t => tabs.forEach(x => { const on = x === t; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute("aria-controls")).hidden = !on; });
-    list.hidden = false; show(tabs[0]);
-    tabs.forEach((t, i) => {
-      t.addEventListener("click", () => show(t));
-      t.addEventListener("keydown", e => { const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (k) { const n = tabs[(i + k + tabs.length) % tabs.length]; show(n); n.focus(); } });
-    });
-  });
-</script>
-<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
-document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+<script src="site.js"></script>
 </body>
 </html>

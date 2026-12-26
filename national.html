@@ -3,72 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>全国の幽霊道路</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="description" content="PLATEAU 都市計画決定情報から、全国96都市の都市計画道路が決定から何年たったかを集計／How old are Japan's planned roads? 96 cities from PLATEAU.">
 <link rel="alternate" hreflang="ja" href="national.html">
 <link rel="alternate" hreflang="en" href="national.html?lang=en">
-<style>
-  /* Hallmark · built: the project · redesign: polish · genre: editorial · scope: app · the national table keeps its own system; the audit's Floor findings were fixed in place */
-  :root {
-    --bg: #f7f6f3; --panel: #ffffff; --text: #1d1d1f; --muted: #5f5f66; --line: #e3e1dc; --grid: #ecebe7; --field: #8b8a92;
-    --bar: #7b45b0; --track: #ece4f4; --accent: #5b2a86; --focus: #5b2a86; --note-bg: #fff4e5; --note: #8a4b00;
-    --shadow: rgba(0, 0, 0, 0.12);
-    --font-body: "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #141416; --panel: #1d1d20; --text: #ececef; --muted: #a8a8b0; --line: #2e2e33; --grid: #29292d; --field: #75757f;
-      --bar: #a070d8; --track: #2f2838; --accent: #c08cf0; --focus: #c08cf0; --note-bg: #3a2a12; --note: #ffc27a; --shadow: rgba(0, 0, 0, 0.5);
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #141416; --panel: #1d1d20; --text: #ececef; --muted: #a8a8b0; --line: #2e2e33; --grid: #29292d; --field: #75757f;
-    --bar: #a070d8; --track: #2f2838; --accent: #c08cf0; --focus: #c08cf0; --note-bg: #3a2a12; --note: #ffc27a; --shadow: rgba(0, 0, 0, 0.5);
-  }
-  * { box-sizing: border-box; }
-  html, body { overflow-x: clip; }
-  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-body); }
-  main { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
-  a { color: var(--accent); }
-  :is(a, th, button):focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-  .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-  .lang { font-size: 13px; border: 1px solid var(--field); border-radius: 6px; padding: 8px 12px; text-decoration: none; color: var(--text); }
-  .lang:hover { border-color: var(--text); }
-  .lang:active, th:active { transform: translateY(1px); }
-  @media (prefers-reduced-motion: reduce) { .lang:active, th:active { transform: none; } }
-  h1 { font-size: 24px; margin: 8px 0 8px; text-wrap: balance; }
-  h2 { font-size: 16px; margin: 28px 0 4px; text-wrap: balance; }
-  .sub { color: var(--muted); font-size: 16px; line-height: 1.6; margin: 0; max-width: 75ch; }
-  .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 16px 0 8px; }
-  .tile { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; }
-  .tile .label { font-size: 12px; color: var(--muted); }
-  .tile .value { font-size: 28px; font-weight: 600; margin-top: 4px; font-variant-numeric: tabular-nums; }
-  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; margin-top: 12px; color: var(--text); }
-  .note { background: var(--note-bg); color: var(--text); border-radius: 8px; padding: 12px 16px; font-size: 14px; line-height: 1.7; margin-top: 12px; }
-  .note b { color: var(--note); }
-  .note:empty, .panel:empty { display: none; }
-  .chart { position: relative; }
-  .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
-  .chart text { fill: var(--muted); font-size: 12px; }
-  .chart .val { fill: var(--text); font-size: 12px; font-weight: 600; }
-  .tip { position: absolute; pointer-events: none; background: var(--panel); color: var(--text); border: 1px solid var(--line);
-    border-radius: 6px; padding: 4px 8px; font-size: 12px; box-shadow: 0 2px 8px var(--shadow); display: none; white-space: nowrap; }
-  .cap { font-size: 12px; color: var(--muted); margin-top: 8px; }
-  .tablewrap { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 640px; }
-  th { text-align: left; font-weight: 500; color: var(--muted); border-bottom: 1px solid var(--line); padding: 8px; cursor: pointer; white-space: nowrap; user-select: none; background: var(--panel); }
-  th[aria-sort="descending"]::after { content: " ↓"; } th[aria-sort="ascending"]::after { content: " ↑"; }
-  td { border-bottom: 1px solid var(--line); padding: 8px; white-space: nowrap; background: var(--panel); }
-  td.num { text-align: right; font-variant-numeric: tabular-nums; }
-  /* keep the city names in view while the figures scroll on a phone */
-  th:nth-child(2), td:nth-child(2) { position: sticky; left: 0; z-index: 1; }
-  .cell { display: flex; align-items: center; gap: 8px; }
-  .meter { flex: 0 0 88px; height: 6px; background: var(--track); border-radius: 3px; overflow: hidden; }
-  .meter i { display: block; height: 100%; background: var(--bar); border-radius: 0 3px 3px 0; }
-  .muted { color: var(--muted); font-size: 12px; line-height: 1.6; max-width: 75ch; }
-  .error { color: var(--note); }
-  @media (max-width: 640px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-</style>
+<link rel="stylesheet" href="national.css">
 </head>
 <body>
 <main>
@@ -99,126 +41,8 @@
     </table>
   </div>
 
-  <p class="muted" style="margin-top:20px" data-t="method">方法：当初決定年度がある場合はそれを使い、なければ効力発生日（種類が「決定」のとき）を使います。「変更」しか分からない区間は、決定年がその日より前と分かるだけなので、年数は最低値です。戦災復興院の告示番号がある区間は1948年以前としました。日付が 0001-01-01 のものや、告示した機関と日付が合わないものは除いています。出典：国土交通省の3D都市モデル（都市計画決定情報モデル）と、国土交通省の都市計画決定情報の全国データ（令和7年度）。アーバンデータチャレンジ2026 応募作品 306。</p>
+  <p class="muted mt20" data-t="method">方法：当初決定年度がある場合はそれを使い、なければ効力発生日（種類が「決定」のとき）を使います。「変更」しか分からない区間は、決定年がその日より前と分かるだけなので、年数は最低値です。戦災復興院の告示番号がある区間は1948年以前としました。日付が 0001-01-01 のものや、告示した機関と日付が合わないものは除いています。出典：国土交通省の3D都市モデル（都市計画決定情報モデル）と、国土交通省の都市計画決定情報の全国データ（令和7年度）。アーバンデータチャレンジ2026 応募作品。</p>
 </main>
-<script>
-const params = new URLSearchParams(location.search);
-const LANG = params.get("lang") === "en" ? "en" : "ja";
-const T = {
-  ja: {
-    back: "地図に戻る", title: "全国の幽霊道路",
-    intro: "都市計画道路は、決定してから何年たっているのか。国土交通省の3D都市モデル（PLATEAU）のうち、都市計画決定情報に交通施設がある都市の計画道路を、すべて集計しました。",
-    chartHead: "決定した年代別の計画道路", chartNote: "区間数（3D都市モデルの地物数）。変更日しか分からない区間は、その変更年で数えています（実際の決定はそれより前）。グラフにカーソルを当てると数が出ます。",
-    tableHead: "都市別", tableNote: "見出しをクリックすると並べ替えます。「決定からの年数」は最低年数の中央値です。",
-    thPref: "都道府県", thCity: "都市", thFeat: "区間", thAge: "決定からの年数", th50: "50年以上", th70: "70年以上", thOld: "最も古い決定", thMap: "地図",
-    method: "方法：当初決定年度がある場合はそれを使い、なければ効力発生日（種類が「決定」のとき）を使います。「変更」しか分からない区間は、決定年がその日より前と分かるだけなので、年数は最低値です。戦災復興院の告示番号がある区間は1948年以前としました。日付が 0001-01-01 のものや、告示した機関と日付が合わないものは除いています。出典：国土交通省の3D都市モデル（都市計画決定情報モデル）と、国土交通省の都市計画決定情報の全国データ（令和7年度）。アーバンデータチャレンジ2026 応募作品 306。",
-    tiles: ["収録都市", "計画道路の区間", "決定から50年以上", "決定から80年以上の路線"],
-    gap: (g, s, f) => `<b>国のデータには決定日がほとんど入っていません。</b> 国土交通省「都市計画決定GISデータ（令和7年度）」は全国 ${f(g.layers)} 自治体、${f(g.features)} 本の計画道路を収録していますが、当初決定日（INDate）が入っているのは <b>${g.layers_with_indate} 自治体（区間の ${(g.feature_share_with_indate * 100).toFixed(1)}%）</b>だけです。東京都で計画道路が入っているのは町田市だけでした。このページの年数は、決定日を持つ PLATEAU の都市計画決定情報（${f(s.cities)} 都市）から計算しています。`,
-    decade: d => `${d}年代`, decadeShort: d => `${String(d).slice(2)}年代`, sections: n => `${n} 区間`,
-    cap: (d, n, old) => `最多は ${d}年代（${n} 区間）。1940年代以前の区間は ${old}。`,
-    ageCell: a => `${a}年以上`, mapLink: "地図", failed: "データを読み込めませんでした。時間をおいて再読み込みしてください。", unknown: "不明",
-    chartLabel: "決定した年代別の計画道路の区間数",
-  },
-  en: {
-    back: "Back to the map", title: "Ghost roads across Japan",
-    intro: "How long ago were Japan's planned roads decided? We counted every planned road in the cities whose PLATEAU urban-planning data includes transport facilities.",
-    chartHead: "Planned roads by decade of decision", chartNote: "Counts are PLATEAU features (road sections). Sections known only by a later amendment are counted in that year, so the real decision is earlier. Hover a column for its count.",
-    tableHead: "By city", tableNote: "Click a heading to sort. “Years since decision” is the median minimum age. City names are in Japanese.",
-    thPref: "Prefecture", thCity: "City", thFeat: "Sections", thAge: "Years since decision", th50: "50+ years", th70: "70+ years", thOld: "Oldest decision", thMap: "Map",
-    method: "Method: we use the original decision fiscal year where the city recorded it, otherwise the effective date when its type is “decision”. Where only an amendment date is known, the decision is earlier, so the age is a minimum. Sections carrying a War Damage Reconstruction Board notice are dated 1948 or earlier. Dates of 0001-01-01, and dates that contradict the issuing ministry, are left out. Sources: MLIT Project PLATEAU (urban planning model) and MLIT urban-planning GIS data (FY2025). UDC2026 entry 306.",
-    tiles: ["cities covered", "planned road sections", "decided 50+ years ago", "routes decided 80+ years ago"],
-    gap: (g, s, f) => `<b>The national data barely records when roads were decided.</b> MLIT's urban-planning GIS data (FY2025) holds ${f(g.features)} planned-road lines from ${f(g.layers)} municipalities, but only <b>${g.layers_with_indate} municipalities (${(g.feature_share_with_indate * 100).toFixed(1)}% of lines)</b> carry a decision date. In Tokyo, only Machida has planned roads in it at all. The ages on this page come from PLATEAU's urban-planning data for ${f(s.cities)} cities, which does carry dates.`,
-    decade: d => `${d}s`, decadeShort: d => `’${String(d).slice(2)}`, sections: n => `${n} sections`,
-    cap: (d, n, old) => `The busiest decade is the ${d}s (${n} sections). Sections from the 1940s or earlier: ${old}.`,
-    ageCell: a => `${a}+ yrs`, mapLink: "Map", failed: "The data could not be loaded. Please reload in a moment.", unknown: "n/a",
-    chartLabel: "Planned road sections by decade of decision",
-  },
-}[LANG];
-
-document.documentElement.lang = LANG;
-if (LANG === "en") document.title = "Ghost roads across Japan";
-document.querySelectorAll("[data-t]").forEach(el => { const v = T[el.dataset.t]; if (typeof v === "string") el.textContent = v; });
-const q = s => document.getElementById(s);
-q("back").href = LANG === "en" ? "map.html?lang=en" : "map.html";
-q("lang").href = LANG === "en" ? "national.html" : "national.html?lang=en";
-q("lang").textContent = LANG === "en" ? "日本語" : "English";
-q("lang").hreflang = LANG === "en" ? "ja" : "en";
-
-const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-const fmt = n => n == null ? T.unknown : Number(n).toLocaleString(LANG === "en" ? "en-US" : "ja-JP");
-const pct = x => x == null ? T.unknown : Math.round(x * 100) + "%";
-const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-
-fetch("data/national.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
-  const s = d.summary, g = d.mlit_gap;
-  q("tiles").innerHTML = [fmt(s.cities), fmt(s.features), pct(s.p50), fmt(s.routes_80)]
-    .map((v, i) => `<div class="tile"><div class="label">${T.tiles[i]}</div><div class="value">${v}</div></div>`).join("");
-  q("gap").innerHTML = T.gap(g, s, fmt);
-  drawChart(d.decades);
-  let t; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => {
-    q("chart").querySelectorAll("svg,.cap").forEach(x => x.remove()); drawChart(d.decades); }, 150); });
-  table(d.cities);
-}).catch(() => { q("tiles").innerHTML = `<p class="error">${T.failed}</p>`; });
-
-function drawChart(rows) {
-  const el0 = q("chart");
-  const W = Math.max(300, el0.clientWidth - 32), H = W < 500 ? 220 : 260, m = { t: 24, r: 8, b: 28, l: 44 };
-  const iw = W - m.l - m.r, ih = H - m.t - m.b;
-  const max = Math.max(...rows.map(r => r.features));
-  const top = Math.ceil(max / 500) * 500;
-  const band = iw / rows.length, bw = Math.min(24, band * 0.6);
-  const y = v => m.t + ih - v / top * ih;
-  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${T.chartLabel}">`;
-  for (let v = 0; v <= top; v += 500) {
-    svg += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="${css("--grid")}" stroke-width="1"/>`;
-    svg += `<text x="${m.l - 6}" y="${y(v) + 4}" text-anchor="end">${fmt(v)}</text>`;
-  }
-  rows.forEach((r, i) => {
-    const cx = m.l + band * i + band / 2, x = cx - bw / 2, h = r.features / top * ih, yy = m.t + ih - h, rr = Math.min(4, h);
-    const path = `M${x},${m.t + ih} V${yy + rr} Q${x},${yy} ${x + rr},${yy} H${x + bw - rr} Q${x + bw},${yy} ${x + bw},${yy + rr} V${m.t + ih} Z`;
-    svg += `<path d="${path}" fill="${css("--bar")}"/>`;
-    svg += `<rect class="hit" x="${m.l + band * i}" y="${m.t}" width="${band}" height="${ih}" fill="transparent" data-i="${i}"/>`;
-    if (band >= 52 || i % 2 === 0) svg += `<text x="${cx}" y="${H - 8}" text-anchor="middle">${band >= 52 ? T.decade(r.decade) : T.decadeShort(r.decade)}</text>`;
-    if (r.features === max) svg += `<text class="val" x="${cx}" y="${yy - 6}" text-anchor="middle">${fmt(r.features)}</text>`;
-  });
-  svg += `</svg>`;
-  const tip = q("tip");
-  el0.insertAdjacentHTML("beforeend", svg);
-  const peak = rows.find(r => r.features === max).decade;
-  el0.insertAdjacentHTML("beforeend", `<div class="cap">${T.cap(peak, fmt(max), fmt(rows.filter(r => r.decade < 1950).reduce((a, r) => a + r.features, 0)))}</div>`);
-  el0.querySelectorAll(".hit").forEach(h => {
-    h.addEventListener("mousemove", e => {
-      const r = rows[+h.dataset.i], b = el0.getBoundingClientRect();
-      tip.style.display = "block"; tip.innerHTML = `<b>${T.decade(r.decade)}</b> ${T.sections(fmt(r.features))}`;
-      tip.style.left = Math.min(e.clientX - b.left + 12, b.width - 140) + "px"; tip.style.top = (e.clientY - b.top - 30) + "px";
-    });
-    h.addEventListener("mouseleave", () => tip.style.display = "none");
-  });
-}
-
-function table(rows) {
-  const tb = document.querySelector("#tbl tbody");
-  const meter = x => `<div class="cell"><div class="meter" title="${pct(x)}"><i style="width:${Math.round((x || 0) * 100)}%"></i></div>${pct(x)}</div>`;
-  const render = list => tb.innerHTML = list.map(c => `<tr>
-    <td>${esc(c.pref)}</td><td>${esc(c.city)}</td><td class="num">${fmt(c.features)}</td>
-    <td class="num">${c.median_age == null ? T.unknown : T.ageCell(c.median_age)}</td><td>${meter(c.p50)}</td><td>${meter(c.p70)}</td>
-    <td class="num">${c.oldest ?? T.unknown}</td><td>${c.map ? `<a href="map.html?city=${esc(c.code)}${LANG === "en" ? "&lang=en" : ""}">${T.mapLink}</a>` : ""}</td></tr>`).join("");
-  let key = "p70", dir = -1;
-  render(rows);
-  const sortBy = th => {
-    const k = th.dataset.k; dir = k === key ? -dir : (["pref", "city", "oldest"].includes(k) ? 1 : -1); key = k;
-    document.querySelectorAll("#tbl th").forEach(x => x.removeAttribute("aria-sort"));
-    th.setAttribute("aria-sort", dir > 0 ? "ascending" : "descending");
-    render([...rows].sort((a, b) => {
-      const va = a[k] ?? (dir > 0 ? Infinity : -Infinity), vb = b[k] ?? (dir > 0 ? Infinity : -Infinity);
-      return (typeof va === "string" ? va.localeCompare(vb, "ja") : va - vb) * dir;
-    }));
-  };
-  document.querySelectorAll("#tbl th").forEach(th => {
-    th.onclick = () => sortBy(th);
-    th.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); sortBy(th); } };
-  });
-}
-</script>
+<script src="national.js"></script>
 </body>
 </html>
