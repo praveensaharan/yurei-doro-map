@@ -198,7 +198,5 @@ a:focus-visible, button:focus-visible, [role="tab"]:focus-visible { outline: 2px
 .feat figcaption { font-size: var(--text-md); color: var(--color-ink-2); max-width: 68ch; }
 .feat figcaption b { display: block; font: 600 var(--text-title)/1.3 var(--font-display); color: var(--color-ink); margin-bottom: var(--space-2xs); }
 .feat figcaption a { display: inline-block; margin-left: 0.4em; white-space: nowrap; }
-.feat .shot [data-slot].phone { aspect-ratio: 16 / 10; background: var(--color-ink); }
-.feat .shot [data-slot].phone > img { object-fit: contain; }
 .hero-shot figcaption a { white-space: nowrap; margin-left: 0.3em; }
 @media (max-width: 60rem) { .feat { grid-template-columns: minmax(0, 1fr); } .feat .ba { grid-template-columns: minmax(0, 1fr); } }
