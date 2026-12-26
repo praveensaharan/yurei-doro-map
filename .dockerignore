@@ -1,0 +1,9 @@
+# keep the image to the public site + server
+.git
+.github
+pipeline
+**/__pycache__
+**/*.pyc
+.venv
+*.md
+!README.md

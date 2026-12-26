@@ -1,0 +1,9 @@
+# files gcloud run deploy --source does not upload (same as .dockerignore)
+.git
+.github
+pipeline
+**/__pycache__
+**/*.pyc
+.venv
+*.md
+!README.md

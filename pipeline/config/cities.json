@@ -1,0 +1,142 @@
+{
+ "13106": {
+  "code": "13106",
+  "city": "台東区",
+  "pref": "東京都",
+  "plateau_year": 2025,
+  "max_storeys": 3,
+  "max_height": 10,
+  "permit_name": "東京都「都市計画道路区域内の建築制限への対応」（都内の建築制限の緩和基準）",
+  "permit_url": "https://www.toshiseibi.metro.tokyo.lg.jp/documents/d/toshiseibi/_05-01-pdf-1",
+  "contact": "台東区の都市計画の担当窓口（敷地が区域にかかるかは区で確認してください）",
+  "review_url": null,
+  "review_label": null,
+  "official_year": null,
+  "example": "台東区谷中二丁目",
+  "name_en": "Taito City, Tokyo",
+  "permit_name_en": "Tokyo Metropolitan Government: building limits inside planned roads",
+  "contact_en": "Taito City's urban planning desk (the ward confirms whether a plot is inside the line)",
+  "review_label_en": null,
+  "epsg_xy": 6677,
+  "road_files": "_urf_6697_11-1-1A_op.gml",
+  "estat_mesh1": [
+   "5339"
+  ],
+  "zip": "https://assets.cms.plateau.reearth.io/assets/80/45b2b1-5a88-40ab-9877-70b540b8707e/13106_taito-ku_city_2025_citygml_1_op.zip",
+  "tiles3d": [
+   {
+    "ward": "",
+    "lod": 2,
+    "url": "https://assets.cms.plateau.reearth.io/assets/75/76c6bc-df54-4bf4-a869-b513526b5bd2/13106_taito-ku_city_2025_citygml_1_op_bldg_3dtiles_lod2/tileset.json"
+   }
+  ],
+  "geoid_m": 36.93
+ },
+ "22130": {
+  "code": "22130",
+  "city": "浜松市",
+  "pref": "静岡県",
+  "plateau_year": 2023,
+  "max_storeys": 3,
+  "max_height": null,
+  "permit_name": "浜松市「都市計画施設等の区域内における建築の許可について」",
+  "permit_url": "https://www.city.hamamatsu.shizuoka.jp/toshikei/home_tochi/tochi/53permission/index.html",
+  "contact": "浜松市 都市計画課 053-457-2371（浜名区・天竜区は北部都市整備事務所 053-585-1161）",
+  "review_url": "https://www.city.hamamatsu.shizuoka.jp/toshikei/city/tosike/masterplan/road_plan/road_plan_2.html",
+  "review_label": "第2次都市計画道路見直し計画",
+  "official_year": 2012,
+  "example": "浜松市中央区早出町",
+  "name_en": "Hamamatsu, Shizuoka",
+  "permit_name_en": "Hamamatsu City: building permits inside planned facilities",
+  "contact_en": "Hamamatsu City Planning Division, 053-457-2371 (for 浜名区 and 天竜区: 北部都市整備事務所, 053-585-1161)",
+  "review_label_en": "second review of planned roads",
+  "epsg_xy": 6676,
+  "road_files": "_urf_6697_tur_op.gml",
+  "estat_mesh1": [
+   "5137",
+   "5237"
+  ],
+  "zip": "https://assets.cms.plateau.reearth.io/assets/f0/ed11d3-e112-4d83-bd6f-d5f41ef75c79/22130_hamamatsu-shi_city_2023_citygml_2_op.zip",
+  "tiles3d": [
+   {
+    "ward": "中区",
+    "lod": 2,
+    "url": "https://assets.cms.plateau.reearth.io/assets/8e/e64279-974c-4b98-861d-1d2fa7c6a327/22130_hamamatsu-shi_city_2023_citygml_2_op_bldg_3dtiles_22131_naka-ku_lod2/tileset.json"
+   },
+   {
+    "ward": "東区",
+    "lod": 2,
+    "url": "https://assets.cms.plateau.reearth.io/assets/4c/42de6c-ad75-430f-a05d-e38ac912591d/22130_hamamatsu-shi_city_2023_citygml_2_op_bldg_3dtiles_22132_higashi-ku_lod2/tileset.json"
+   },
+   {
+    "ward": "西区",
+    "lod": 2,
+    "url": "https://assets.cms.plateau.reearth.io/assets/80/6d4bf9-528b-46f8-9cde-8745daf91e26/22130_hamamatsu-shi_city_2023_citygml_2_op_bldg_3dtiles_22133_nishi-ku_lod2/tileset.json"
+   },
+   {
+    "ward": "南区",
+    "lod": 2,
+    "url": "https://assets.cms.plateau.reearth.io/assets/85/fc3819-da13-496a-8df8-38a94f68d1a0/22130_hamamatsu-shi_city_2023_citygml_2_op_bldg_3dtiles_22134_minami-ku_lod2/tileset.json"
+   },
+   {
+    "ward": "北区",
+    "lod": 2,
+    "url": "https://assets.cms.plateau.reearth.io/assets/bb/837a45-ce49-4fa9-b677-5a851f91aaaa/22130_hamamatsu-shi_city_2023_citygml_2_op_bldg_3dtiles_22135_kita-ku_lod2/tileset.json"
+   },
+   {
+    "ward": "浜北区",
+    "lod": 2,
+    "url": "https://assets.cms.plateau.reearth.io/assets/16/7e978c-2c6c-4f13-87e1-56c702dcc2c1/22130_hamamatsu-shi_city_2023_citygml_2_op_bldg_3dtiles_22136_hamakita-ku_lod2/tileset.json"
+   },
+   {
+    "ward": "天竜区",
+    "lod": 2,
+    "url": "https://assets.cms.plateau.reearth.io/assets/2b/cefa4f-e3c9-4b98-8e72-e528e85295b8/22130_hamamatsu-shi_city_2023_citygml_2_op_bldg_3dtiles_22137_tenryu-ku_lod2/tileset.json"
+   }
+  ],
+  "geoid_m": 40.01
+ },
+ "14150": {
+  "code": "14150",
+  "city": "相模原市",
+  "pref": "神奈川県",
+  "plateau_year": 2024,
+  "max_storeys": 3,
+  "max_height": null,
+  "permit_name": "相模原市「都市計画施設及び市街地開発事業地内の建築等許可申請書」",
+  "permit_url": "https://www.city.sagamihara.kanagawa.jp/shinseisho_menu/machizukuri/1011765.html",
+  "contact": "相模原市 都市計画課（市役所第1別館4階）。申請の前に「都市計画施設調査」の依頼が必要です",
+  "review_url": "https://www.city.sagamihara.kanagawa.jp/shisei/1026823/machitsukuri/toshikeikaku/1004653.html",
+  "review_label": "都市計画道路見直しの方針 表1",
+  "official_year": 2021,
+  "example": "相模原市中央区上溝",
+  "name_en": "Sagamihara, Kanagawa",
+  "permit_name_en": "Sagamihara City: permits for building inside planned facilities",
+  "contact_en": "Sagamihara City Planning Division (City Hall Annex 1, 4th floor). Ask for a planning-facility survey (都市計画施設調査) before applying",
+  "review_label_en": "planned-road review policy, table 1",
+  "epsg_xy": 6677,
+  "road_files": "_urf_6697_11-1-1A_op.gml",
+  "estat_mesh1": [
+   "5339"
+  ],
+  "zip": "https://assets.cms.plateau.reearth.io/assets/62/28918e-31cd-458e-80d1-370326b4084b/14150_sagamihara-shi_city_2024_citygml_1_op.zip",
+  "tiles3d": [
+   {
+    "ward": "緑区",
+    "lod": 2,
+    "url": "https://assets.cms.plateau.reearth.io/assets/c2/672b89-74f8-4e03-b6f1-8c3ac03e2cea/14150_sagamihara-shi_city_2024_citygml_1_op_bldg_3dtiles_14151_midori-ku_lod2/tileset.json"
+   },
+   {
+    "ward": "中央区",
+    "lod": 2,
+    "url": "https://assets.cms.plateau.reearth.io/assets/5b/07d400-ea5e-47ed-9fcc-51108c5ee88e/14150_sagamihara-shi_city_2024_citygml_1_op_bldg_3dtiles_14152_chuo-ku_lod2/tileset.json"
+   },
+   {
+    "ward": "南区",
+    "lod": 1,
+    "url": "https://assets.cms.plateau.reearth.io/assets/35/cc4383-fc3c-41e4-ada6-916c2458e8b9/14150_sagamihara-shi_city_2024_citygml_1_op_bldg_3dtiles_14153_minami-ku_lod1/tileset.json"
+   }
+  ],
+  "geoid_m": 38.76
+ }
+}

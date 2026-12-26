@@ -1,0 +1,3 @@
+# pipeline/.gitignore keeps out raw downloads and pipeline/out
+__pycache__/
+*.pyc

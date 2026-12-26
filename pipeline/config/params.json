@@ -1,0 +1,29 @@
+{
+ "section_step_m": 10,
+ "built_share": 0.6667,
+ "bldg_min_overlap": 0.2,
+ "context_buffer_m": 50,
+ "context_round": 6,
+ "storey_height_m": 3.0,
+ "now_year": 2026,
+ "outlook_horizon": 2100,
+ "min_age_for_pace": 5,
+ "residential_weight": {
+  "411": 1.0,
+  "412": 1.0,
+  "414": 1.0,
+  "413": 0.6,
+  "415": 0.6,
+  "unknown": 0.3
+ },
+ "status_thresholds": {
+  "built": 80,
+  "partly": 30
+ },
+ "comparable_ratio": [
+  0.9,
+  1.1
+ ],
+ "ghost_open_m": 2.0,
+ "ghost_section_cover": null
+}
